@@ -1,3 +1,5 @@
+//index.js
+
 import express from 'express';
 import cors from 'cors';
 import graphRoutes from './routes/graphRoutes.js';

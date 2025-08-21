@@ -1,27 +1,47 @@
+// statsService.js
+
 import { pgPool } from '../config/db.js';
 
 // Récupère les statistiques de naissances par an
 export const getBirthsByYear = async () => {
-    const result = await pgPool.query('SELECT EXTRACT(YEAR FROM date_naiss) AS annee, COUNT(*) FROM backup GROUP BY annee ORDER BY annee');
-    return result.rows;
+    try {
+        // Assurez-vous que 'backup' est le nom correct de votre table.
+        const result = await pgPool.query('SELECT EXTRACT(YEAR FROM date_naiss::DATE) AS annee, COUNT(*) FROM backup GROUP BY annee ORDER BY annee');
+        return result.rows;
+    } catch (error) {
+        console.error('Erreur SQL dans getBirthsByYear:', error);
+        throw error;
+    }
 };
 
 // Récupère les statistiques par sexe
 export const getSexeStats = async () => {
-    const result = await pgPool.query('SELECT sexe, COUNT(*) FROM backup GROUP BY sexe');
-    return result.rows;
+    try {
+        // Assurez-vous que 'backup' est le nom correct de votre table.
+        const result = await pgPool.query('SELECT sexe, COUNT(*) FROM backup GROUP BY sexe');
+        return result.rows;
+    } catch (error) {
+        console.error('Erreur SQL dans getSexeStats:', error);
+        throw error;
+    }
 };
 
 // Récupère le nombre de naissances sur une période
 export const getBirthsByPeriod = async (start_date, end_date) => {
-    const result = await pgPool.query(
-        `SELECT EXTRACT(YEAR FROM date_naiss) AS annee, COUNT(*)
-         FROM backup
-         WHERE date_naiss >= $1 AND date_naiss <= $2
-         GROUP BY annee ORDER BY annee`,
-        [start_date, end_date]
-    );
-    return result.rows;
+    try {
+        // Assurez-vous que 'citizens' est le nom correct de votre table.
+        const result = await pgPool.query(
+            `SELECT EXTRACT(YEAR FROM date_naiss) AS annee, COUNT(*)
+             FROM backup
+             WHERE date_naiss >= $1 AND date_naiss <= $2
+             GROUP BY annee ORDER BY annee`,
+            [start_date, end_date]
+        );
+        return result.rows;
+    } catch (error) {
+        console.error('Erreur SQL dans getBirthsByPeriod:', error);
+        throw error;
+    }
 };
 
 // Modèle de prédiction des naissances (placeholder)
