@@ -1,0 +1,17 @@
+migration:
+  columns_to_migrate:
+    - id
+    - noms_enfant
+    - prenoms_enfant
+    - sexe
+    - date_naiss
+    - lieu_naiss
+    - noms_pere
+    - date_pere
+    - ne_vers
+    - noms_mere
+    - date_mere
+    - ne_vers_mere
+    - num_acte
+  periodicity_hours: 12  # pour migration automatique
+  max_rows: 22000        # limite de données à migrer

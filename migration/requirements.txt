@@ -1,0 +1,16 @@
+# Dépendances Python
+# Traitement de données
+pandas==1.5.3
+numpy==1.23.5
+
+# Connexion PostgreSQL
+psycopg2-binary==2.9.9
+
+# ORM & SQL
+SQLAlchemy==1.4.49
+
+# Typage compatible Python 3.10
+typing-extensions==4.5.0
+
+# Optionnel : si tu utilises dotenv pour charger les variables d'environnement
+python-dotenv==1.0.0
